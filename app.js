@@ -54,24 +54,24 @@ function upscaleArt() {
   const W = 320, H = 200, split = 168;
   const shade = (x, y) => {
     const d = Math.hypot(x - 196, y - 92);
-    if (d < 48) return d < 30 ? '#ffe27a' : '#ffd23f';
-    if (y > 140) return (Math.floor(x / 24) + Math.floor(y / 12)) % 2 ? '#2338e8' : '#1b2bc4';
-    return y > 122 ? '#3a4ef0' : '#0f1020';
+    if (d < 48) return d < 30 ? 'var(--accent-2)' : 'var(--accent)';
+    if (y > 140) return (Math.floor(x / 24) + Math.floor(y / 12)) % 2 ? 'var(--ground)' : 'var(--ground-2)';
+    return y > 122 ? 'var(--ground-3)' : 'var(--ink)';
   };
   let cells = '';
   for (const [x0, x1, size] of [[0, split, 20], [split, W, 5]]) {
     for (let x = x0; x < x1; x += size) {
       for (let y = 0; y < H; y += size) {
         const c = shade(x + size / 2, y + size / 2);
-        if (c !== '#0f1020') cells += `<rect x="${x}" y="${y}" width="${Math.min(size, x1 - x)}" height="${size}" fill="${c}"/>`;
+        if (c !== 'var(--ink)') cells += `<rect x="${x}" y="${y}" width="${Math.min(size, x1 - x)}" height="${size}" style="fill:${c}"/>`;
       }
     }
   }
   return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-    <rect width="${W}" height="${H}" fill="#0f1020"/>${cells}
-    <line x1="${split}" y1="0" x2="${split}" y2="${H}" stroke="#fff" stroke-width="1.5"/>
-    <rect x="${split - 5}" y="${H / 2 - 5}" width="10" height="10" fill="#fff" transform="rotate(45 ${split} ${H / 2})"/>
-    <text x="34" y="20" fill="#dde1ff" ${svgText}>LOW RES</text><text x="${split + 12}" y="20" fill="#dde1ff" ${svgText}>UPSCALED</text>
+    <rect width="${W}" height="${H}" style="fill:var(--ink)"/>${cells}
+    <line x1="${split}" y1="0" x2="${split}" y2="${H}" style="stroke:var(--on-ground)" stroke-width="1.5"/>
+    <rect x="${split - 5}" y="${H / 2 - 5}" width="10" height="10" style="fill:var(--on-ground)" transform="rotate(45 ${split} ${H / 2})"/>
+    <text x="34" y="20" style="fill:var(--on-ground-2)" ${svgText}>LOW RES</text><text x="${split + 12}" y="20" style="fill:var(--on-ground-2)" ${svgText}>UPSCALED</text>
   </svg>`;
 }
 
@@ -80,16 +80,16 @@ function boardArt() {
   let out = '';
   cols.forEach(([label, cards], i) => {
     const x = 18 + i * 100;
-    out += `<text x="${x}" y="24" fill="#dde1ff" ${svgText}>${label}</text>`;
+    out += `<text x="${x}" y="24" style="fill:var(--on-ground-2)" ${svgText}>${label}</text>`;
     cards.forEach((w, j) => {
       const y = 34 + j * 34;
       const hl = i === 1 && j === 0;
-      out += `<rect x="${x}" y="${y}" width="92" height="26" fill="${hl ? '#ffd23f' : '#1c1e36'}" stroke="${hl ? 'none' : '#3a4ef0'}"/>
-        <rect x="${x + 8}" y="${y + 8}" width="${w * 0.7}" height="4" fill="${hl ? '#0f1020' : '#dde1ff'}"/>
-        <rect x="${x + 8}" y="${y + 16}" width="${w * 0.4}" height="3" fill="${hl ? '#0f1020' : '#3a4ef0'}"/>`;
+      out += `<rect x="${x}" y="${y}" width="92" height="26" style="fill:${hl ? 'var(--accent)' : 'var(--ink-2)'};stroke:${hl ? 'none' : 'var(--ground-3)'}"/>
+        <rect x="${x + 8}" y="${y + 8}" width="${w * 0.7}" height="4" style="fill:${hl ? 'var(--ink)' : 'var(--on-ground-2)'}"/>
+        <rect x="${x + 8}" y="${y + 16}" width="${w * 0.4}" height="3" style="fill:${hl ? 'var(--ink)' : 'var(--ground-3)'}"/>`;
     });
   });
-  return `<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="320" height="150" fill="#0f1020"/>${out}</svg>`;
+  return `<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="320" height="150" style="fill:var(--ink)"/>${out}</svg>`;
 }
 
 /* ---------- Main menu ---------- */
@@ -240,6 +240,7 @@ function selectLevel(i, { sound = true } = {}) {
   state.levelSel = i;
   items.forEach((b, n) => { b.classList.toggle('is-sel', n === i); b.setAttribute('aria-pressed', String(n === i)); });
   const p = projects[i];
+  document.body.dataset.theme = p.id;
   const wrap = $('#levels');
   wrap.classList.remove('swap');
   $('#level-art').innerHTML = levelArt(p);
@@ -720,6 +721,8 @@ function render(r, prev) {
     title = s.title;
     paper = !!s.paper;
   }
+  if (r.name === 'work') body.dataset.theme = r.id;
+  else if (r.name !== 'projects') delete body.dataset.theme;
   main.innerHTML = html;
   body.classList.toggle('is-menu', r.name === 'menu');
   body.classList.toggle('is-paper', paper);

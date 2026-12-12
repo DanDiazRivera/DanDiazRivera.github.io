@@ -13,6 +13,10 @@ All text, projects, documents and links live in `content.js`.
 
 Case-study blocks are typed (`text`, `points`, `patch`, `video`, `sprints`, `pipeline`, `gallery`, `decisions`, `goals`, `docs`, `quote`). Copy an existing block to add one. Kicker numbers like `01 ·` are stripped when rendered.
 
+## Colours
+
+The base palette in `styles.css` (`:root`) matches the Resume: brown ground `#5b4d44`, cream paper `#fff8f1`, ink `#1a1a1a`, plus a gold highlight `#e9c46a`. Each project has its own game palette in a `body[data-theme='<project id>']` block, applied on the level-select screen and that project's case study. Add a block with the same variables when you add a project.
+
 ## Files
 
 | File | Purpose |
