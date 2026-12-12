@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daniel Diaz-Rivera · Game Producer Portfolio</title>
+  <meta name="description" content="Daniel Diaz-Rivera, game producer and project lead. Led Unreal Engine teams of 12, 15 and 25 on Mythbound, an AMD FSR tech demo and RockStars!, plus production on Cats, Rats and Wizard Hats. M.S. Interactive Entertainment candidate, UCF FIEA.">
+  <meta name="author" content="Daniel Diaz-Rivera">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://dandiazrivera.github.io/">
+  <meta name="theme-color" content="#2338e8">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Daniel Diaz-Rivera">
+  <meta property="og:url" content="https://dandiazrivera.github.io/">
+  <meta property="og:title" content="Daniel Diaz-Rivera · Game Producer">
+  <meta property="og:description" content="Game producer and project lead. Case studies, production documents and resume.">
+  <meta property="og:image" content="https://dandiazrivera.github.io/assets/img/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Daniel Diaz-Rivera · Game Producer">
+  <meta name="twitter:description" content="Game producer and project lead. Case studies, production documents and resume.">
+  <meta name="twitter:image" content="https://dandiazrivera.github.io/assets/img/og-card.jpg">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Daniel Diaz-Rivera","jobTitle":"Game Producer","url":"https://dandiazrivera.github.io/","sameAs":["https://www.linkedin.com/in/ddiazrivera/"],"alumniOf":[{"@type":"CollegeOrUniversity","name":"University of Central Florida"}]}
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232338e8'/%3E%3Cpath d='M9 6h14l-4 20H5z' fill='%23ffd23f'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#screen">Skip to content</a>
+
+  <header class="bar" id="bar">
+    <button class="bar__back" id="back-btn" type="button" hidden><span class="chev" aria-hidden="true"></span> <span id="back-label">Menu</span></button>
+    <a class="bar__name" id="bar-name" href="#" aria-label="Daniel Diaz-Rivera, main menu">Daniel Diaz-Rivera</a>
+    <div class="bar__actions">
+      <button class="pill" id="brief-btn" type="button" aria-haspopup="dialog">Quick brief <kbd>B</kbd></button>
+      <a class="pill pill--solid" id="resume-btn" href="assets/DiazRivera_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      <button class="pill pill--icon" id="sound-btn" type="button" aria-pressed="false"><span class="sound__icon" aria-hidden="true"></span><span class="sound__label">Sound off</span> <kbd>M</kbd></button>
+    </div>
+  </header>
+
+  <main class="screen" id="screen" tabindex="-1">
+    <noscript>
+      <div style="padding:120px 24px;max-width:680px;margin:auto;font-family:system-ui,sans-serif;line-height:1.5">
+        <h1>Daniel Diaz-Rivera, Game Producer</h1>
+        <p>Game producer finishing an M.S. in Interactive Entertainment at UCF’s Florida Interactive Entertainment Academy. I have led Unreal Engine teams of 12 to 25 people, shipped on Steam, and taken a multiplayer PvP title into public playtesting.</p>
+        <h2>Projects</h2>
+        <ul>
+          <li><b>Mythbound</b>, Production Lead, Skaldforge. Free-to-play 4v4 PvP arena brawler, Unreal Engine 5, in public playtesting on Steam.</li>
+          <li><b>AMD FSR Tech Demo</b>, Project Manager, AMD Orlando. Unreal Engine 5.7 technical demo.</li>
+          <li><b>RockStars!</b>, Production Lead, Glass Record Studios. 3D action-adventure on Steam.</li>
+          <li><b>Cats, Rats and Wizard Hats</b>, Producer Intern, A Square Games and Simulation. 5v5 multiplayer wizard shooter in Unity.</li>
+        </ul>
+        <p>This portfolio is interactive and needs JavaScript. You can still <a href="assets/DiazRivera_Resume.pdf">view my resume</a> or email <a href="mailto:ddiazrivera101@gmail.com">ddiazrivera101@gmail.com</a>.</p>
+      </div>
+    </noscript>
+  </main>
+
+  <div class="wipe" id="wipe" aria-hidden="true"><span></span><span></span></div>
+
+  <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer__scrim" data-close></div>
+    <aside class="drawer__panel" id="drawer-panel"></aside>
+  </div>
+
+  <div class="brief" id="brief" role="dialog" aria-modal="true" aria-labelledby="brief-title" hidden>
+    <div class="brief__scrim" data-close></div>
+    <div class="brief__panel" id="brief-panel"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>
