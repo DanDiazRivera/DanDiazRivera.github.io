@@ -8,10 +8,10 @@ All text, projects, documents and links live in `content.js`.
 
 - **Add a project:** add an entry to `projects` (`tier` 1 = featured, 2 = major, 3 = supporting) and a matching entry in `caseStudies`.
 - **Add a production document:** add an entry to `docs` with a `phase` (`plan`, `track`, `quality`) and an `href` to the file.
-- **Change the menu facts or the experience preview:** edit `headline` and `timeline`.
+- **Change the menu status line or the experience preview:** edit `person.now` and `timeline`.
 - **Menu options and their preview panels:** `MENU` and `stageFor()` in `app.js`.
 
-Case-study blocks are typed (`text`, `points`, `patch`, `video`, `sprints`, `pipeline`, `gallery`, `decisions`, `goals`, `docs`, `quote`). Copy an existing block to add one. Kicker numbers like `01 ·` are stripped when rendered.
+Case-study blocks are typed (`text`, `points`, `patch`, `video`, `sprints`, `pipeline`, `gallery`, `decisions`, `goals`, `docs`, `quote`). Copy an existing block to add one. A block's `kicker` becomes its label in the chapter strip at the top of the case study.
 
 ## Colours
 

@@ -12,6 +12,7 @@ export const person = {
   role: 'Producer',
   roleLine: 'Producer · Project Lead',
   positioning: 'I build the structure that lets game teams ship.',
+  now: 'Now: Production Lead on Mythbound, coming to Steam in March 2027.',
   intro:
     'Game producer finishing an M.S. in Interactive Entertainment at UCF’s Florida Interactive Entertainment Academy (December 2026). I have led Unreal Engine teams of 12 to 25 people, shipped on Steam, and taken a multiplayer PvP title into public playtesting. Based in Orlando and open to relocation.',
   email: 'ddiazrivera101@gmail.com',
@@ -20,14 +21,6 @@ export const person = {
   linkedin: 'https://www.linkedin.com/in/ddiazrivera/',
   resume: 'assets/DiazRivera_Resume.pdf',
 };
-
-/* Headline facts on the title screen. Short value + plain label. */
-export const headline = [
-  { value: '25', label: 'People led on Mythbound, plus remote contributors' },
-  { value: '12', label: 'Person AMD demo team. Every requirement and stretch goal delivered' },
-  { value: '90+', label: 'Playtesters whose feedback set Mythbound’s sprint priorities' },
-  { value: '3.95', label: 'GPA, M.S. Interactive Entertainment, UCF FIEA' },
-];
 
 /* Career timeline drawn as a Gantt chart. Dates are YYYY-MM. end: null = ongoing. */
 export const timeline = {
@@ -66,11 +59,11 @@ export const docs = [
     href: `${DOCS_HOST}/ugd/2bd265_50eac126ef9a43ff91281a864cc1b937.xlsx?dn=Project%20Backlog%20%2B%20Gantt.xlsx` },
   { id: 'rs-gantt', phase: 'plan', type: 'SHEET', project: 'rockstars', title: 'Project Gantt',
     what: 'Milestones, dependencies and deliverables across the 32-week cycle.',
-    why: 'Kept up to date through development so the schedule reflected reality, not the original plan.',
+    why: 'Kept up to date through development so the schedule always matched the actual state of the build.',
     href: `${DOCS_HOST}/ugd/2bd265_6fc3c30757634a3dbc55c0494b0ca5bd.xlsx?dn=GlassRecordStudios_Gantt.xlsx` },
   { id: 'rs-backlog', phase: 'plan', type: 'DOC', project: 'rockstars', title: 'Product Backlog',
     what: 'Prioritized Agile backlog of features and tasks.',
-    why: 'Carried the risk management and contingency plans, so cuts were decided ahead of time instead of in a crunch.',
+    why: 'Carried the risk management and contingency plans, so cuts were decided ahead of time.',
     href: `${DOCS_HOST}/ugd/2bd265_833f451b97164ddb9582fefa60d3956e.docx?dn=RockStars%21%20Product%20Backlog.docx` },
   { id: 'rs-gdd', phase: 'plan', type: 'DOC', project: 'rockstars', title: 'Game Design Document',
     what: 'A living reference across every discipline.',
@@ -95,7 +88,7 @@ export const docs = [
     href: `${DOCS_HOST}/ugd/2bd265_96e10215c4e44df8b17a4b38c58d3190.pdf` },
   { id: 'mb-prod', phase: 'track', type: 'PDF', project: 'mythbound', title: 'Production Sprint Log',
     what: 'Department deliverables for the production sprints, through polish and fallback planning.',
-    why: 'Sprints 5–10 were added mid-project from real velocity and capacity data rather than guesses.',
+    why: 'Sprints 5–10 were added mid-project from measured velocity and capacity.',
     href: `${DOCS_HOST}/ugd/2bd265_ed865509a0b64f5f973a025a2cf45730.pdf` },
   { id: 'rs-burndown', phase: 'track', type: 'SHEET', project: 'rockstars', title: 'Burndown Chart',
     what: 'Overall progress and sprint effectiveness over time.',
@@ -154,9 +147,9 @@ export const principles = [
     proof: 'Held a 25-person team together through turnover and morale shifts in the largest cohort in FIEA history.' },
   { title: 'Structure that frees people', body: 'Clear documents, contracts and pipelines remove ambiguity so artists, designers and engineers can spend their energy on the game.',
     proof: 'Restructured documentation and asset pipelines so in-house developers and remote contractors worked from one source of truth.' },
-  { title: 'Decide with data', body: 'Velocity, capacity, time tracking and playtest analytics tell me where a project really is, not where the plan says it is.',
+  { title: 'Decide with data', body: 'Velocity, capacity, time tracking and playtest analytics show me where a project actually stands.',
     proof: 'Planned Mythbound Sprints 5–10 mid-project from measured velocity and capacity.' },
-  { title: 'Close the loop', body: 'Stakeholders, leads and the team should never be surprised. I prefer more face-to-face communication, not less.',
+  { title: 'Close the loop', body: 'Stakeholders, leads and the team should never be surprised. I keep as much of that communication face to face as I can.',
     proof: 'Moved weekly meetings in person on RockStars! and Mythbound, which improved cross-department communication.' },
 ];
 
@@ -226,11 +219,11 @@ export const education = [
 ];
 
 export const about = {
-  quote: 'I’ve been passionate about game development for as long as I can remember.',
+  quote: 'I lead people first, then protect their time with clear structure and honest data.',
   paragraphs: [
     'What pulls me in is the creative process itself: how artists, designers, engineers and writers turn a shared idea into something people can play. I wanted to understand every one of those disciplines, and the role that let me work alongside all of them was production.',
-    'I lead people first. My job is to build trust, accountability and a standard of excellence, then protect the team’s time with clear structure and honest data. I treat emotional intelligence, communication and empathy as core production skills, not soft extras.',
-    'The moment I am proudest of is not a feature. It is keeping the Mythbound team committed through turnover and morale shifts, by building a culture transparent enough that people stayed until the end.',
+    'My job is to build trust, accountability and a standard of excellence. I treat emotional intelligence, communication and empathy as core production skills.',
+    'The moment I am proudest of is keeping the Mythbound team committed through turnover and morale shifts, by building a culture transparent enough that people stayed until the end.',
   ],
 };
 
@@ -296,36 +289,21 @@ export const caseStudies = {
   mythbound: {
     hero: { image: 'assets/img/mb-arena-himinbjorg.webp', alt: 'Mythbound: the palace of Himinbjorg beneath a frozen World Tree' },
     blocks: [
-      { type: 'text', kicker: '01 · Brief', title: 'The game',
+      { type: 'text', kicker: 'Brief', title: 'The game',
         body: [
           'Mythbound is a competitive multiplayer arena brawler set in a Norse world. Contestants called the Bound give their souls to compete for glory, each sponsored by a god: Thor, Loki, Njord or Hel. Matches mix parkour movement, close-range melee and god-granted abilities across three arenas: Midgard, Helheim and Himinbjorg.',
           'The featured mode, Relic Rush, is a 4v4 objective mode: two teams fight over a central relic while defending goals of their own. Team Deathmatch and Free For All round out the modes.',
         ] },
       { type: 'video', src: 'assets/video/mythbound-trailer.mp4', poster: 'assets/video/mythbound-trailer.webp', captions: 'assets/video/mythbound-trailer.en.vtt', caption: 'Mythbound trailer. Video © Skaldforge.' },
-      { type: 'points', kicker: '02 · Role', title: 'What I owned as Production Lead',
-        intro: 'I ran production for a team of 25 plus remote contributors, across gameplay, networking, animation, art, design, sound and QA.',
-        items: [
-          ['Planning', 'Sprint planning plus task, capacity and velocity tracking in Jira, ClickUp, Excel and Google Sheets.'],
-          ['Delegation', 'Detailed tasks with estimates, descriptions, dates and dependencies, broken into smaller milestones, approved daily.'],
-          ['Ceremonies', 'Bi-weekly sprint planning and retrospectives with department leads, weekly in-person meetings, and scrums.'],
-          ['Risk', 'Risk management processes, plus analysis of production health data to improve team efficiency.'],
-          ['Playtesting', 'Ran playtests with 90+ players and built the intake and analysis pipeline that set sprint priorities by build.'],
-          ['Design calls', 'Led cross-department discussions on complex features, turning competing proposals into scoped decisions.'],
-          ['Art coverage', 'Recruited and managed remote artists to cover an art shortage, keeping one visual style across environments.'],
-          ['Voice-over', 'Ran auditions and casting for local and remote voice actors, and directed their sessions.'],
-          ['Steam', 'Steamworks setup, builds and trailers, plus early access and playtest windows before the March 2027 release.'],
-          ['Stakeholders', 'Main presenter for stakeholder reviews, milestone presentations and status updates.'],
-          ['Funding', 'Operational budgets for funding proposals, factoring market research, ARPPU and other KPIs.'],
-        ] },
-      { type: 'patch', kicker: '03 · Results', title: 'Vertical slice → Alpha',
+      { type: 'patch', kicker: 'Results', title: 'Vertical slice → Alpha',
         intro: 'The vertical slice landed about a month ahead of schedule for alpha delivery. At alpha, every original goal was met and exceeded inside the expected window, and stakeholders praised the result.',
         rows: [
           ['Playable Bound', '2', '4'],
           ['Sponsor abilities', '2', '8'],
           ['Movement abilities', '4', '4'],
           ['Combat abilities', '2', '2'],
-          ['Game modes', '1 · Free For All', '3 · + Team Deathmatch, Relic Rush'],
-          ['Arenas', '3 blocked + set dressed', '3 polished'],
+          ['Game modes', '1 · Free For All', '3 · Added Team Deathmatch and Relic Rush'],
+          ['Arenas', '3 · Blocked out and set dressed', '3 · Polished'],
         ],
         from: 'Vertical slice', to: 'Alpha' },
       { type: 'gallery', layout: 'modes', items: [
@@ -333,16 +311,7 @@ export const caseStudies = {
           { video: 'assets/video/mb-team-deathmatch.mp4', poster: 'assets/video/mb-team-deathmatch.webp', label: 'Team Deathmatch' },
           { video: 'assets/video/mb-free-for-all.mp4', poster: 'assets/video/mb-free-for-all.webp', label: 'Free For All' },
         ], caption: 'Playtest captures with the live HUD. Hover or focus to play.' },
-      { type: 'sprints', kicker: '04 · Planning', title: 'How the cycle was planned',
-        intro: 'I built the roadmap for a 23-week cycle with sprint goals and department deliverables. Sprints 1–4 were planned up front to reach a testable multiplayer base. Sprints 5–10 were added mid-project, based on measured velocity and capacity.',
-        sprints: [
-          { n: 1, goal: 'Foundation and core feel', items: ['Testable base mechanics in multiplayer', 'Playground level and action blocking', 'Rigged character template', 'Contracted talent onboarded'] },
-          { n: 2, goal: 'A full game loop', items: ['Free For All mode set up', 'Game flow from title screen to match end', 'Dynamic camera and sponsor system', 'First Bound fully rigged and in engine'] },
-          { n: 3, goal: 'Abilities and final-art targets', items: ['Ability system and movement abilities', 'Pocket scenes lit and dressed to final art', 'Two Bound textured and playable', 'Audio and VFX implementation passes'] },
-          { n: '4–10', goal: 'Production → polish', items: ['Networking optimization for online play', 'Combat refinement and new modes', 'One priority level finalized per sprint', 'Fallback scope planned for the polish sprint'] },
-        ],
-        doc: 'mb-preprod' },
-      { type: 'pipeline', kicker: '05 · Pipeline', title: 'From greybox to arena',
+      { type: 'pipeline', kicker: 'Pipeline', title: 'From greybox to arena',
         intro: 'Level and character work moved through defined stages, tracked in an asset database with a naming convention and status pipeline.',
         rows: [
           { label: 'Arena', steps: [
@@ -359,35 +328,59 @@ export const caseStudies = {
           ] },
         ],
         caption: 'Development captures © Skaldforge.' },
-      { type: 'points', kicker: '06 · Systems', title: 'The production system',
+      { type: 'points', kicker: 'Role', title: 'What I owned as Production Lead',
+        intro: 'I ran production for a team of 25 plus remote contributors, across gameplay, networking, animation, art, design, sound and QA.',
+        items: [
+          ['Planning', 'Sprint planning plus task, capacity and velocity tracking in Jira, ClickUp, Excel and Google Sheets.'],
+          ['Delegation', 'Detailed tasks with estimates, descriptions, dates and dependencies, broken into smaller milestones, approved daily.'],
+          ['Ceremonies', 'Bi-weekly sprint planning and retrospectives with department leads, weekly in-person meetings, and scrums.'],
+          ['Risk', 'Risk management processes, plus analysis of production health data to improve team efficiency.'],
+          ['Playtesting', 'Ran playtests with 90+ players and built the intake and analysis pipeline that set sprint priorities by build.'],
+          ['Design calls', 'Led cross-department discussions on complex features, turning competing proposals into scoped decisions.'],
+          ['Art coverage', 'Recruited and managed remote artists to cover an art shortage, keeping one visual style across environments.'],
+          ['Voice-over', 'Ran auditions and casting for local and remote voice actors, and directed their sessions.'],
+          ['Steam', 'Steamworks setup, builds and trailers, plus early access and playtest windows before the March 2027 release.'],
+          ['Stakeholders', 'Main presenter for stakeholder reviews, milestone presentations and status updates.'],
+          ['Funding', 'Operational budgets for funding proposals, factoring market research, ARPPU and other KPIs.'],
+        ] },
+      { type: 'sprints', kicker: 'Planning', title: 'How the cycle was planned',
+        intro: 'I built the roadmap for a 23-week cycle with sprint goals and department deliverables. Sprints 1–4 were planned up front to reach a testable multiplayer base. Sprints 5–10 were added mid-project, based on measured velocity and capacity.',
+        sprints: [
+          { n: 1, goal: 'Foundation and core feel', items: ['Testable base mechanics in multiplayer', 'Playground level and action blocking', 'Rigged character template', 'Contracted talent onboarded'] },
+          { n: 2, goal: 'A full game loop', items: ['Free For All mode set up', 'Game flow from title screen to match end', 'Dynamic camera and sponsor system', 'First Bound fully rigged and in engine'] },
+          { n: 3, goal: 'Abilities and final-art targets', items: ['Ability system and movement abilities', 'Pocket scenes lit and dressed to final art', 'Two Bound textured and playable', 'Audio and VFX implementation passes'] },
+          { n: '4–10', goal: 'Production → polish', items: ['Networking optimization for online play', 'Combat refinement and new modes', 'One priority level finalized per sprint', 'Fallback scope planned for the polish sprint'] },
+        ],
+        doc: 'mb-preprod' },
+      { type: 'points', kicker: 'Systems', title: 'The production system',
         items: [
           ['Task management', 'Jira and ClickUp boards with estimates, descriptions, dates and dependencies, monitored and approved daily.'],
           ['Time tracking', 'Weekly workloads in Clockwork Pro and Clockify, actual hours against estimates and quotas for reviews and capacity planning.'],
           ['Asset database', 'Hundreds of 2D, 3D, sound and VFX deliverables with naming rules and status stages from modeling to engine.'],
           ['Bug reporting', 'A central form with severity, reproduction steps and platform tags so engineers could triage desyncs and collision failures.'],
         ] },
-      { type: 'points', kicker: '07 · Creative', title: 'Creative documentation I wrote',
+      { type: 'points', kicker: 'Creative', title: 'Creative documentation I wrote',
         items: [
           ['Game design pitch', 'Core vision, the Sponsor System, Motion Matching and GAS abilities, the game’s pillars and its “Core Feel”.'],
           ['System design', 'Mathematical models for every mechanic: combos for 4 weapons, 8 abilities across 4 properties, and stamina-based movement, so the team could experiment fast without breaking balance.'],
           ['Art style guide', 'PBR workflows and “Grim Stylized” pillars, written to onboard contractors to a consistent look.'],
           ['Motion capture', 'Shot lists covering props, backlog animations, actors and naming. I directed the sessions and made sure the data fit the Motion Matching pipeline.'],
         ] },
-      { type: 'decisions', kicker: '08 · Challenges', title: 'Hard problems and what I did',
+      { type: 'decisions', kicker: 'Challenges', title: 'Hard problems and what I did',
         items: [
           { problem: 'The team grew from 15 on RockStars! to 25, with remote contractors.', action: 'Restructured documentation and asset pipelines so in-house and remote staff worked from the same source of truth, and wrote the art style guide specifically to onboard contractors.' },
           { problem: 'Multiplayer UE5 work was new technical ground for me.', action: 'Learned Perforce, Jira and UE5 multiplayer systems, and worked closely with specialists who had deeper expertise to clear technical blockers quickly.' },
           { problem: 'Turnover and morale shifts in the largest cohort in FIEA history.', action: 'Treated conflict navigation as core production work and built a transparent, resilient culture. The team stayed committed until the end.' },
           { problem: 'Keeping six disciplines aligned week to week.', action: 'Moved weekly meetings in person and ran open retrospectives aimed at process change. Communication between departments improved.' },
         ] },
-      { type: 'docs', kicker: '09 · Evidence', title: 'Documents from this project', project: 'mythbound' },
+      { type: 'docs', kicker: 'Evidence', title: 'Documents from this project', project: 'mythbound' },
       { type: 'quote', body: 'Mythbound tested my leadership at scale. The achievement I am proudest of is conflict navigation and resolution: building a culture transparent and resilient enough that the team stayed committed until the end.' },
     ],
   },
 
   'amd-fsr': {
     blocks: [
-      { type: 'goals', kicker: '01 · Brief', title: 'Stakeholder goals',
+      { type: 'goals', kicker: 'Brief', title: 'Stakeholder goals',
         items: [
           'Develop a malleable UE 5.7 demo that highlights the strengths and weaknesses of the latest FSR technology',
           'Build and iterate on an existing project foundation',
@@ -395,7 +388,7 @@ export const caseStudies = {
           'Hit 60 fps without ray tracing and with FSR on the provided AMD hardware',
         ],
         result: 'All initial goals and stretch goals met. The final stakeholder presentation was well received.' },
-      { type: 'points', kicker: '02 · Role', title: 'How I ran it',
+      { type: 'points', kicker: 'Role', title: 'How I ran it',
         items: [
           ['Stakeholder checkpoints', 'A presentation for every checkpoint: progress, issues and risks, schedule adherence and next steps.'],
           ['Task management', 'Tasks in ClickUp and Excel with estimates, descriptions, dates and dependencies, approved daily.'],
@@ -404,24 +397,24 @@ export const caseStudies = {
           ['Planning + retro', 'Bi-weekly sessions turning goals into estimated, prioritized Sprint Points.'],
           ['Risk', 'A backlog with risk protocols for high-risk, high-impact items, and contingency plans kept in a registry.'],
         ] },
-      { type: 'decisions', kicker: '03 · Challenges', title: 'What made it hard',
+      { type: 'decisions', kicker: 'Challenges', title: 'What made it hard',
         items: [
           { problem: 'The work tested hardware limits in an area outside my expertise.', action: 'Learned frame generation and upscaling, and worked closely with AMD’s subject-matter experts. Leading work outside my own expertise was the most valuable lesson.' },
           { problem: 'It ran at the same time as Mythbound.', action: 'Ran both productions at once. I still count the AMD demo as the smoothest-running project I have led.' },
         ] },
-      { type: 'docs', kicker: '04 · Evidence', title: 'Documents from this project', project: 'amd-fsr' },
+      { type: 'docs', kicker: 'Evidence', title: 'Documents from this project', project: 'amd-fsr' },
     ],
   },
 
   rockstars: {
     hero: { image: 'assets/img/rs-mic.webp', alt: 'RockStars! development capture: the player facing an Erg Crawler on the alien planet' },
     blocks: [
-      { type: 'text', kicker: '01 · Brief', title: 'The game',
+      { type: 'text', kicker: 'Brief', title: 'The game',
         body: [
           'After their ship crash-lands on an alien planet, a wandering space hippie has to find the band members scattered across its surface. The game is built around unique instruments and abilities, varied platforming, rhythmic combat, environmental interaction, diverse enemies and a multi-phase final boss.',
           'It shipped on Steam with three marketing pieces: a launch trailer, a gameplay montage and a developer documentary.',
         ] },
-      { type: 'points', kicker: '02 · Role', title: 'What I owned as Production Lead',
+      { type: 'points', kicker: 'Role', title: 'What I owned as Production Lead',
         items: [
           ['Scope', 'Wrote the Statement of Work and Team Contract that every other document was built from.'],
           ['Scrum', 'Ran Scrum ceremonies and cross-disciplinary collaboration across departments, with weekly in-person meetings.'],
@@ -431,24 +424,24 @@ export const caseStudies = {
           ['Steam launch', 'Managed the Steamworks store page, release builds and launch trailers.'],
           ['Time tracking', 'Weekly workload tracking in ClickUp and Clockify against estimates and quotas.'],
         ] },
-      { type: 'decisions', kicker: '03 · Challenges', title: 'What I learned leading it',
+      { type: 'decisions', kicker: 'Challenges', title: 'What I learned leading it',
         items: [
           { problem: 'My longest, largest-scope project so far, with more room for miscommunication.', action: 'Invested in early, in-depth documentation so decisions were written down before they were needed.' },
           { problem: 'Five new members joined in Sprint 5.', action: 'Onboarded them quickly to the pipeline and team culture, using the Team Contract as the starting point.' },
           { problem: 'The first project with a strong narrative focus, including cutscenes.', action: 'Set up narrative pipelines and learned motion capture acting and directing.' },
         ] },
-      { type: 'docs', kicker: '04 · Evidence', title: 'Documents from this project', project: 'rockstars' },
+      { type: 'docs', kicker: 'Evidence', title: 'Documents from this project', project: 'rockstars' },
     ],
   },
 
   'cats-rats': {
     blocks: [
-      { type: 'text', kicker: '01 · Brief', title: 'The game',
+      { type: 'text', kicker: 'Brief', title: 'The game',
         body: [
           'Cats, Rats and Wizard Hats is a first-person team shooter where two teams of five wizards, the Cats and the Rats, fight in a stylized arena. It started life as “Quake with Wizards”: old-school movement with air strafing, bunny hopping, wall riding and boost pads, paired with spells instead of guns.',
           'Every spell has two uses. Lightning, Fire and Grass each fire normally like a familiar weapon, or can be consumed for a bigger effect that removes the spell from your hand. Players host peer-to-peer lobbies and share a join code with friends.',
         ] },
-      { type: 'points', kicker: '02 · Role', title: 'What I owned as Producer Intern',
+      { type: 'points', kicker: 'Role', title: 'What I owned as Producer Intern',
         intro: 'A team of nine (five programmers, three artists and an animator) over six sprints, from early September to a final presentation at the end of November.',
         items: [
           ['Capacity planning', 'Designed a Google Sheets interface that serves as the master capacity planner for individual sprints and features.'],
@@ -458,9 +451,9 @@ export const caseStudies = {
           ['Audio scope', 'Specified the audio list and announcer voice lines, tiered by MVP, Polish and Stretch to match the design document.'],
           ['Playtesting', 'Stress tested each build against its playtest itinerary, including menu flow and camera transitions.'],
         ] },
-      { type: 'goals', kicker: '03 · Scope', title: 'What the minimum viable product had to hold',
+      { type: 'goals', kicker: 'Scope', title: 'What the minimum viable product had to hold',
         items: ['One map built for 5v5 movement-shooter play', 'Three spells that can be picked up in the match', 'Team deathmatch', 'Fully networked multiplayer', 'Simple HUD: timer, kill counter, current spell'] },
-      { type: 'docs', kicker: '04 · Evidence', title: 'Documents from this project', project: 'cats-rats' },
+      { type: 'docs', kicker: 'Evidence', title: 'Documents from this project', project: 'cats-rats' },
     ],
   },
 };
