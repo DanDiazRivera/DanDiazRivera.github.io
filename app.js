@@ -114,8 +114,8 @@ function stageFor(id) {
           ? `<img src="${mb.previewPoster}" alt="">`
           : `<video src="${mb.preview}" poster="${mb.previewPoster}" autoplay muted loop playsinline></video>`,
         char: '<img class="stage__char" src="assets/img/mb-char-eirik.webp" alt="">',
-        title: `${mb.title} + ${projects.length - 1} more`,
-        sub: `${mb.role}, ${teamText(mb.meta.Team).toLowerCase()}`,
+        title: mb.title,
+        sub: `Featured project · ${mb.role}, ${teamText(mb.meta.Team).toLowerCase()}`,
       };
     }
     case 'production': {

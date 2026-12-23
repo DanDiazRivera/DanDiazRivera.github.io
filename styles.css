@@ -590,7 +590,8 @@ kbd { font-family: var(--body); font-weight: 700; font-size: 0.68rem; line-heigh
   .menu { grid-template-columns: minmax(0, 1fr); padding-bottom: 32px; }
   .menu::before { width: 100%; right: -40%; opacity: 0.6; }
   .menu__left { padding-bottom: 0; }
-  .preview { order: -1; padding: 8px 0 0; }
+  .preview { padding: 28px 0 8px; }
+  .id__name { font-size: min(2.6rem, 10vw); }
   .stage { width: min(100%, 460px); aspect-ratio: 16 / 10; }
   .stage__char { height: 104%; }
   .stage__plate { padding: 10px 16px 11px 14px; max-width: 70%; }
