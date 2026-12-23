@@ -6,7 +6,7 @@
  */
 import {
   person, timeline, docs, docPhases, principles, cadence, tools,
-  experience, education, about, projects, caseStudies,
+  experience, education, about, projects, caseStudies, photos,
 } from './content.js';
 import { sfx } from './sfx.js';
 
@@ -92,6 +92,21 @@ function boardArt() {
   return `<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="320" height="150" style="fill:var(--ink)"/>${out}</svg>`;
 }
 
+/* ---------- Photos ---------- */
+
+/* Live site: an empty photo slot renders nothing. Anywhere else (local, the
+   preview page) it renders a labelled placeholder so the space can be judged. */
+const IS_LIVE = /(^|\.)dandiazrivera\.github\.io$/i.test(location.hostname);
+const hasPhoto = (key) => !!photos[key]?.src;
+const showPhoto = (key) => hasPhoto(key) || !IS_LIVE;
+function photo(key, cls = '') {
+  const p = photos[key];
+  if (!p) return '';
+  if (p.src) return `<figure class="photo ${cls}"><img src="${p.src}" alt="${esc(p.alt)}" loading="lazy"></figure>`;
+  if (IS_LIVE) return '';
+  return `<figure class="photo photo--empty ${cls}" aria-hidden="true"><span>Photo slot</span><b>${esc(p.label)}</b></figure>`;
+}
+
 /* ---------- Mythbound cast rotation ---------- */
 
 /* Renders are trimmed to the figure and scaled to one height, so every Bound
@@ -161,9 +176,13 @@ function stageFor(id) {
       return { frame: `<div class="mini-timeline">${rows}</div>`, title: 'Experience', sub: `${experience.length} production roles since 2024` };
     }
     case 'about':
-      return { frame: `<div class="mini-quote"><p>“${esc(about.quote)}”</p></div>`, title: 'About', sub: 'People first, then structure' };
+      return showPhoto('portrait')
+        ? { frame: photo('portrait', 'photo--fill'), title: 'About', sub: 'Who I am and how I lead' }
+        : { frame: `<div class="mini-quote"><p>“${esc(about.quote)}”</p></div>`, title: 'About', sub: 'People first, then structure' };
     case 'contact':
-      return { frame: `<div class="mini-mail"><span>${esc(person.email)}</span></div>`, title: 'Contact', sub: 'Email, phone or LinkedIn' };
+      return showPhoto('collab')
+        ? { frame: photo('collab', 'photo--fill'), title: 'Contact', sub: `${person.location} · ${person.relocation}` }
+        : { frame: `<div class="mini-mail"><span>${esc(person.email)}</span></div>`, title: 'Contact', sub: 'Email, phone or LinkedIn' };
     case 'resume':
       return { frame: '<img class="resume-img" src="assets/img/resume-thumb.webp" alt="">', title: 'Resume', sub: 'One page PDF' };
     default:
@@ -214,9 +233,20 @@ function renderMenu() {
         <span><kbd>Enter</kbd> Open</span>
         <span><kbd>M</kbd> Sound</span>
         <span><kbd>B</kbd> Quick brief</span>
-        <span class="push"><a href="mailto:${person.email}">${esc(person.email)}</a></span>
+        <span class="push"></span>
+        ${contactLine()}
       </div>
+      ${contactLine('menu__contact')}
     </section>`;
+}
+
+function contactLine(cls = 'prompts__contact') {
+  return `<ul class="${cls}" aria-label="Contact details">
+    <li><a href="mailto:${person.email}">${esc(person.email)}</a></li>
+    <li><a href="${person.phoneHref}">${esc(person.phone)}</a></li>
+    <li><a href="${person.linkedin}" target="_blank" rel="noopener">LinkedIn ${ext}</a></li>
+    <li>${esc(person.location)} · ${esc(person.relocation)}</li>
+  </ul>`;
 }
 
 function wireMenu(root) {
@@ -395,11 +425,15 @@ function renderProduction() {
       <div class="wrap">
         <div class="sub__head enter">
           <h1 class="sub__title display" id="screen-title" tabindex="-1">How I produce</h1>
-          <p class="sub__lede">What I believe about running a team, how a sprint actually runs, and the documents I built to run it.</p>
+          <p class="sub__lede">${esc(person.produceLede)}</p>
         </div>
+        ${photo('team', 'prod-banner enter')}
         <h2 class="sr-only">Principles</h2>
         <div class="principles enter">
-          ${principles.map((p, i) => `<article class="principle" style="--i:${i}"><h3>${esc(p.title)}</h3><p>${esc(p.body)}</p><p class="proof"><b>In practice</b>${esc(p.proof)}</p></article>`).join('')}
+          <div class="principles__tabs" role="tablist" aria-orientation="vertical" aria-label="Principles">
+            ${principles.map((p, i) => `<button class="ptab" type="button" role="tab" id="ptab-${i}" aria-controls="ppanel" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-p="${i}"><span class="ptab__n" aria-hidden="true"></span>${esc(p.title)}</button>`).join('')}
+          </div>
+          <div class="principle" id="ppanel" role="tabpanel" aria-labelledby="ptab-0" aria-live="polite"></div>
         </div>
 
         <div class="block-title"><h2>Sprint cadence</h2><p>Every meeting in a Mythbound sprint. Select one to see what it covers.</p></div>
@@ -427,7 +461,32 @@ function renderProduction() {
     </section>`;
 }
 
+function showPrinciple(i, { focus = false } = {}) {
+  const tabs = $$('.ptab');
+  if (!tabs.length) return;
+  i = (i + tabs.length) % tabs.length;
+  const p = principles[i];
+  tabs.forEach((t, n) => { const on = n === i; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
+  if (focus) tabs[i].focus();
+  const panel = $('#ppanel');
+  panel.setAttribute('aria-labelledby', `ptab-${i}`);
+  panel.innerHTML = `<h3>${esc(p.title)}</h3><p>${esc(p.body)}</p><p class="proof"><b>In practice</b>${esc(p.proof)}</p>`;
+  if (!reducedMotion.matches) { panel.classList.remove('swap'); void panel.offsetWidth; panel.classList.add('swap'); }
+}
+
 function wireProduction(root) {
+  showPrinciple(0);
+  $$('.ptab', root).forEach((t) => {
+    const i = Number(t.dataset.p);
+    t.addEventListener('click', () => { showPrinciple(i); sfx.play('tick'); });
+    t.addEventListener('keydown', (e) => {
+      const step = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
+      if (!step) return;
+      e.preventDefault();
+      showPrinciple(i + step, { focus: true });
+      sfx.play('tick');
+    });
+  });
   showEvent(0);
   $$('.ev', root).forEach((b) => {
     const i = Number(b.dataset.ev);
@@ -486,7 +545,10 @@ function renderAbout() {
           <h1 class="sub__title display" id="screen-title" tabindex="-1">About</h1>
         </div>
         <div class="about enter">
-          <blockquote class="about__quote" style="--i:0">“${esc(about.quote)}”</blockquote>
+          <div class="about__side" style="--i:0">
+            ${photo('portrait', 'about__photo')}
+            <blockquote class="about__quote">“${esc(about.quote)}”</blockquote>
+          </div>
           <div class="about__body" style="--i:1">
             <p>${esc(person.intro)}</p>
             ${about.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}
@@ -509,19 +571,20 @@ function renderContact() {
           <p class="sub__lede">I am looking for producer and project management roles in games. Email is the fastest way to reach me.</p>
         </div>
         <div class="contact enter">
-          <div style="--i:0">
-            <a class="contact__email" href="mailto:${person.email}">${esc(person.email).replace('@', '<wbr>@')}</a>
-            <div class="btn-row">
+          ${showPhoto('collab') ? `<div style="--i:0">${photo('collab', 'contact__photo')}</div>` : `<div style="--i:0"><a class="contact__email" href="mailto:${person.email}">${esc(person.email).replace('@', '<wbr>@')}</a></div>`}
+          <div style="--i:1">
+            <dl>
+              <div><dt>Email</dt><dd><a href="mailto:${person.email}">${esc(person.email)}</a></dd></div>
+              <div><dt>Phone</dt><dd><a href="${person.phoneHref}">${esc(person.phone)}</a></dd></div>
+              <div><dt>LinkedIn</dt><dd><a href="${person.linkedin}" target="_blank" rel="noopener">linkedin.com/in/ddiazrivera ${ext}</a></dd></div>
+              <div><dt>Based in</dt><dd>${esc(person.location)} · ${esc(person.relocation)}</dd></div>
+              <div><dt>Resume</dt><dd><a href="${person.resume}" ${RESUME_ATTR}>PDF, one page</a></dd></div>
+            </dl>
+            <div class="btn-row" style="margin-top:16px">
               <button class="btn" type="button" data-copy>Copy email</button>
               <a class="btn btn--ghost" href="${person.resume}" ${RESUME_ATTR}>View resume</a>
             </div>
           </div>
-          <dl style="--i:1">
-            <div><dt>Email</dt><dd><a href="mailto:${person.email}">${esc(person.email)}</a></dd></div>
-            <div><dt>Phone</dt><dd><a href="${person.phoneHref}">${esc(person.phone)}</a></dd></div>
-            <div><dt>LinkedIn</dt><dd><a href="${person.linkedin}" target="_blank" rel="noopener">linkedin.com/in/ddiazrivera ${ext}</a></dd></div>
-            <div><dt>Resume</dt><dd><a href="${person.resume}" ${RESUME_ATTR}>PDF, one page</a></dd></div>
-          </dl>
         </div>
         <p class="credit">Mythbound art and footage © Skaldforge. RockStars! images © Glass Record Studios.</p>
       </div>
@@ -740,7 +803,7 @@ function openBrief() {
       </div>
       <ul>
         ${lead.map((p) => `<li><b>${esc(p.title)} · ${esc(p.role)}</b><span>${esc([p.meta.Team && teamText(p.meta.Team), p.meta.Engine, p.meta.Status].filter(Boolean).join(' · '))}</span></li>`).join('')}
-                <li><b>M.S. Interactive Entertainment · UCF FIEA</b><span>Expected Dec 2026 · GPA 3.95</span></li>
+                <li><b>M.S. Interactive Entertainment · UCF FIEA</b><span>Dec 2026 · GPA 3.95</span></li>
         <li><b>Tools</b><span>Jira, ClickUp, Excel, Google Sheets, Perforce, Unreal Engine, Unity</span></li>
       </ul>
     </div>`;

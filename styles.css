@@ -260,13 +260,17 @@ kbd { font-family: var(--body); font-weight: 700; font-size: 0.68rem; line-heigh
 .prompts kbd { color: var(--on-ground); }
 .prompts .push { margin-left: auto; }
 .prompts a { color: var(--accent); }
+.prompts__contact, .menu__contact { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 0; list-style: none; }
+.prompts__contact li + li::before, .menu__contact li + li::before { content: '·'; margin-right: 18px; color: var(--ground-3); }
+.prompts__contact a, .menu__contact a { color: var(--accent); text-underline-offset: 3px; }
+.menu__contact { display: none; }
 
 /* ---------- Sub-menu screens (blue) ---------- */
 
 .sub { min-height: 100svh; padding: calc(var(--bar-h) + clamp(24px, 5vh, 56px)) var(--gutter) 96px; }
 .sub__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 32px; margin-bottom: clamp(24px, 4vh, 48px); }
 .sub__title { margin: 0; font-size: clamp(2.4rem, 7vw, 6rem); }
-.sub__lede { margin: 0; max-width: 46ch; color: var(--on-ground-2); font-size: 1.08rem; }
+.sub__lede { margin: 0; max-width: 58ch; color: var(--on-ground-2); font-size: 1.08rem; }
 .wrap { max-width: 1320px; margin: 0 auto; }
 
 /* Projects: level select */
@@ -315,12 +319,34 @@ kbd { font-family: var(--body); font-weight: 700; font-size: 0.68rem; line-heigh
 
 /* ---------- How I produce ---------- */
 
-.principles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); }
-.principle { padding: 18px 0 0; border-top: 3px solid var(--accent); }
-.principle h3 { margin: 0 0 10px; font-family: var(--display); font-weight: 400; font-size: 1.3rem; line-height: 1.1; }
-.principle p { margin: 0; font-size: 0.98rem; color: var(--on-ground-2); }
-.principle .proof { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--rule-dark); color: var(--on-ground); font-size: 0.94rem; }
-.principle .proof b { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 2px; }
+/* Principles: vertical tabs on the left, one principle at a time on the right. */
+.principles { display: grid; grid-template-columns: minmax(220px, 0.8fr) minmax(0, 2fr); gap: 0; background: var(--ground-2); }
+.principles__tabs { display: flex; flex-direction: column; padding: 10px 0; background: var(--ink); counter-reset: p; }
+.ptab { position: relative; display: flex; align-items: center; gap: 14px; padding: 18px 22px; border: 0; background: none; cursor: pointer; text-align: left; color: var(--on-ground-2); font-family: var(--display); font-size: clamp(1.05rem, 1.5vw, 1.3rem); line-height: 1.1; transition: color var(--t-fast), background var(--t-fast); }
+.ptab__n { flex: none; width: 10px; height: 10px; border: 2px solid currentColor; transform: rotate(45deg); transition: background var(--t-fast); }
+.ptab:hover { color: var(--on-ground); }
+.ptab[aria-selected='true'] { color: var(--ink); background: var(--accent); }
+.ptab[aria-selected='true'] .ptab__n { background: var(--ink); border-color: var(--ink); }
+.ptab:focus-visible { outline: 3px solid var(--on-ground); outline-offset: -3px; }
+.principle { padding: clamp(24px, 3vw, 40px) clamp(22px, 3.5vw, 48px); min-height: 260px; }
+.principle.swap > * { animation: swapIn 360ms var(--ease) both; }
+.principle h3 { margin: 0 0 12px; font-family: var(--display); font-weight: 400; font-size: clamp(1.5rem, 2.6vw, 2.1rem); line-height: 1.05; }
+.principle p { margin: 0; max-width: 56ch; font-size: 1.1rem; color: var(--on-ground-2); }
+.principle .proof { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--rule-dark); color: var(--on-ground); font-size: 1.02rem; }
+.principle .proof b { display: block; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 4px; }
+
+/* Photos and their placeholders (placeholders never show on the live site). */
+.photo { position: relative; margin: 0; overflow: hidden; background: var(--ink); }
+.photo img { width: 100%; height: 100%; object-fit: cover; }
+.photo--empty { display: grid; place-content: center; gap: 6px; text-align: center; padding: 20px; color: var(--on-ground-2);
+  background: repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.04) 0 14px, transparent 14px 28px), var(--ink-2); outline: 2px dashed var(--ground-3); outline-offset: -10px; }
+.photo--empty span { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+.photo--empty b { font-family: var(--display); font-weight: 400; font-size: clamp(1rem, 1.8vw, 1.4rem); color: var(--on-ground); }
+.photo--fill { position: absolute; inset: 0; }
+.prod-banner { aspect-ratio: 3 / 1; margin-bottom: clamp(20px, 3vw, 32px); clip-path: polygon(0 0, 100% 0, calc(100% - 22px) 100%, 0 100%); }
+.about__side .about__quote { font-size: clamp(1.3rem, 2.2vw, 1.8rem); }
+.about__photo { aspect-ratio: 4 / 5; max-width: 380px; margin-bottom: 28px; clip-path: polygon(0 0, 100% 0, calc(100% - 22px) 100%, 0 100%); }
+.contact__photo { aspect-ratio: 4 / 3; clip-path: polygon(0 0, 100% 0, calc(100% - 22px) 100%, 0 100%); }
 
 .block-title { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin: clamp(56px, 8vh, 96px) 0 18px; }
 .block-title h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(1.6rem, 3.2vw, 2.4rem); line-height: 1.05; }
@@ -584,7 +610,7 @@ kbd { font-family: var(--body); font-weight: 700; font-size: 0.68rem; line-heigh
 /* ---------- Responsive ---------- */
 
 @media (max-width: 1100px) {
-  .principles, .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sprints { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -603,6 +629,14 @@ kbd { font-family: var(--body); font-weight: 700; font-size: 0.68rem; line-heigh
   .stage__plate b { font-size: 0.95rem; }
   .stage__plate span { font-size: 0.8rem; }
   .prompts { display: none; }
+  .menu__contact { display: grid; gap: 6px; position: relative; z-index: 2; padding: 20px 0 8px; font-size: 0.92rem; font-weight: 700; color: var(--on-ground-2); }
+  .menu__contact li + li::before { display: none; }
+  .principles { grid-template-columns: minmax(0, 1fr); }
+  .principles__tabs { flex-direction: row; overflow-x: auto; padding: 0; scrollbar-width: none; }
+  .ptab { flex: none; padding: 14px 16px; font-size: 0.95rem; }
+  .principle { min-height: 0; }
+  .prod-banner { aspect-ratio: 16 / 9; }
+  .about__photo { max-width: 320px; }
   .options { margin-top: 24px; }
   .opt small { display: none; }
   .levels, .inv, .cs-overview .wrap, .cs-text, .about, .contact, .brief__main { grid-template-columns: minmax(0, 1fr); }

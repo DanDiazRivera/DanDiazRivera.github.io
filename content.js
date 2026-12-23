@@ -14,12 +14,27 @@ export const person = {
   positioning: 'I build the structure that lets game teams ship.',
   now: 'Now: Production Lead on Mythbound, coming to Steam in March 2027.',
   intro:
-    'Game producer finishing an M.S. in Interactive Entertainment at UCF’s Florida Interactive Entertainment Academy (December 2026). I have led Unreal Engine teams of 12 to 25 people, shipped on Steam, and taken a multiplayer PvP title into public playtesting. Based in Orlando and open to relocation.',
+    'Game producer with an M.S. in Interactive Entertainment from UCF’s Florida Interactive Entertainment Academy (December 2026). I have led Unreal Engine teams of 12 to 25 people, shipped on Steam, and taken a multiplayer PvP title into public playtesting. Based in Orlando and open to relocation.',
   email: 'ddiazrivera101@gmail.com',
   phone: '(321) 245-0850',
   phoneHref: 'tel:+13212450850',
   linkedin: 'https://www.linkedin.com/in/ddiazrivera/',
   resume: 'assets/DiazRivera_Resume.pdf',
+  produceLede:
+    'I run production that takes the best of indie and AAA: the speed and ownership of a small team, with the planning discipline of a large studio. I keep adopting new tools and workflows as they prove themselves, and I lead with ambitious goals rather than playing it safe.',
+  location: 'Orlando, Florida',
+  relocation: 'Open to relocation',
+};
+
+/*
+ * Photos of Daniel. Drop a file in assets/img/ and put its path here.
+ * While a path is empty the slot stays hidden on the live site; the preview
+ * page shows a labelled placeholder so the layout can be reviewed.
+ */
+export const photos = {
+  portrait: { src: '', alt: 'Daniel Diaz-Rivera', label: 'Portrait of Dan' },
+  team: { src: '', alt: 'Daniel Diaz-Rivera producing alongside the team', label: 'Dan working with the team' },
+  collab: { src: '', alt: 'Daniel Diaz-Rivera collaborating with teammates', label: 'Dan collaborating with people' },
 };
 
 /* Career timeline drawn as a Gantt chart. Dates are YYYY-MM. end: null = ongoing. */
@@ -35,7 +50,7 @@ export const timeline = {
   ],
   milestones: [
     { label: 'B.A. Digital Media, UCF', date: '2025-05' },
-    { label: 'M.S. Interactive Entertainment, FIEA (expected)', date: '2026-12' },
+    { label: 'M.S. Interactive Entertainment, FIEA', date: '2026-12' },
   ],
 };
 
@@ -214,7 +229,7 @@ export const experience = [
 ];
 
 export const education = [
-  { school: 'Florida Interactive Entertainment Academy (UCF)', degree: 'M.S. Interactive Entertainment', date: 'Expected Dec 2026', gpa: '3.95' },
+  { school: 'Florida Interactive Entertainment Academy (UCF)', degree: 'M.S. Interactive Entertainment', date: 'Dec 2026', gpa: '3.95' },
   { school: 'University of Central Florida', degree: 'B.A. Digital Media', date: 'May 2025', gpa: '3.92' },
 ];
 
