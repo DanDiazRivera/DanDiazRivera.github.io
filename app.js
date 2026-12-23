@@ -232,8 +232,6 @@ function wireMenu(root) {
         const x = (e.clientX - r.left) / r.width; const y = (e.clientY - r.top) / r.height;
         menu.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`);
         menu.style.setProperty('--my', `${(y * 100).toFixed(1)}%`);
-        const st = $('#stage');
-        if (st) { st.style.setProperty('--px', (x * 2 - 1).toFixed(3)); st.style.setProperty('--py', (y * 2 - 1).toFixed(3)); }
       });
     });
   }
