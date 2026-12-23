@@ -5,7 +5,7 @@
  * All words and numbers come from content.js.
  */
 import {
-  person, headline, timeline, docs, docPhases, principles, cadence, tools,
+  person, timeline, docs, docPhases, principles, cadence, tools,
   experience, education, about, projects, caseStudies,
 } from './content.js';
 import { sfx } from './sfx.js';
@@ -110,18 +110,27 @@ function stageFor(id) {
     case 'projects': {
       const mb = projectById.mythbound;
       return {
-        frame: `<img src="${caseStudies.mythbound.hero.image}" alt="">`,
+        frame: reducedMotion.matches
+          ? `<img src="${mb.previewPoster}" alt="">`
+          : `<video src="${mb.preview}" poster="${mb.previewPoster}" autoplay muted loop playsinline></video>`,
         char: '<img class="stage__char" src="assets/img/mb-char-eirik.webp" alt="">',
         title: `${mb.title} + ${projects.length - 1} more`,
         sub: `${mb.role}, ${teamText(mb.meta.Team).toLowerCase()}`,
       };
     }
     case 'production': {
-      const col = (h, n, hot) => `<div><h4>${h}</h4>${Array.from({ length: n }, (_, i) => `<i${hot && i === 0 ? ' class="hot"' : ''}></i>`).join('')}</div>`;
+      const lanes = cadence.lanes.map((lane) => {
+        let cells = '';
+        for (let d = 1; d <= cadence.days; d++) {
+          const ev = cadence.events.find((e) => e.lane === lane.id && e.days.includes(d));
+          cells += `<i class="${ev ? (ev.short ? 'on short' : 'on') : ''}${(d - 1) % 7 >= 5 ? ' wk' : ''}"></i>`;
+        }
+        return `<div class="mini-cad__lane"><span>${esc(lane.label)}</span>${cells}</div>`;
+      }).join('');
       return {
-        frame: `<div class="mini-board">${col('To do', 3, true)}${col('Doing', 2)}${col('Done', 4)}</div>`,
+        frame: `<div class="mini-cad"><p>Two-week sprint · Mythbound</p><div class="mini-cad__body">${lanes}<b class="mini-cad__head"></b></div></div>`,
         title: 'How I produce',
-        sub: 'Principles, sprint cadence and real production documents',
+        sub: 'The Mythbound sprint, meeting by meeting',
       };
     }
     case 'experience': {
@@ -165,11 +174,6 @@ function selectOpt(i, { focus = false, sound = true } = {}) {
 }
 
 function renderMenu() {
-  const facts = [
-    [headline[0].value, 'people led'],
-    [headline[2].value, 'playtesters'],
-    ['M.S.', 'UCF FIEA'],
-  ];
   const [first, ...rest] = person.name.split(' ');
   return `
     <section class="menu" aria-labelledby="menu-title">
@@ -178,7 +182,7 @@ function renderMenu() {
           <h1 class="id__name display" id="menu-title" tabindex="-1"><span>${esc(first)}</span><span>${esc(nbName(rest.join(' ')))}</span></h1>
           <p class="id__role"><span>${esc(person.roleLine)}</span></p>
           <p class="id__line">${esc(person.positioning)}</p>
-          <ul class="facts">${facts.map(([v, l]) => `<li><b>${esc(v)}</b> ${esc(l)}</li>`).join('')}</ul>
+          <p class="id__now"><span class="dot" aria-hidden="true"></span>${esc(person.now)}</p>
         </div>
         <nav aria-label="Main menu" style="--i:1">
           <ul class="options">
@@ -199,6 +203,22 @@ function renderMenu() {
 
 function wireMenu(root) {
   renderStage(state.menuSel, false);
+  const menu = $('.menu', root);
+  if (menu && !reducedMotion.matches) {
+    let raf = 0;
+    menu.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const r = menu.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width; const y = (e.clientY - r.top) / r.height;
+        menu.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`);
+        menu.style.setProperty('--my', `${(y * 100).toFixed(1)}%`);
+        const st = $('#stage');
+        if (st) { st.style.setProperty('--px', (x * 2 - 1).toFixed(3)); st.style.setProperty('--py', (y * 2 - 1).toFixed(3)); }
+      });
+    });
+  }
   $$('.opt', root).forEach((o) => {
     const i = Number(o.dataset.opt);
     o.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') selectOpt(i); });
@@ -474,7 +494,7 @@ function renderContact() {
         </div>
         <div class="contact enter">
           <div style="--i:0">
-            <a class="contact__email" href="mailto:${person.email}">${esc(person.email)}</a>
+            <a class="contact__email" href="mailto:${person.email}">${esc(person.email).replace('@', '<wbr>@')}</a>
             <div class="btn-row">
               <button class="btn" type="button" data-copy>Copy email</button>
               <a class="btn btn--ghost" href="${person.resume}" ${RESUME_ATTR}>View resume</a>
@@ -498,13 +518,14 @@ function docButton(d) {
   return `<li><button class="doc" type="button" data-doc="${d.id}" aria-haspopup="dialog"><span class="caps">${esc(d.type)}</span><b>${esc(d.title)}</b><span>${esc(d.what)}</span></button></li>`;
 }
 
-function renderBlock(b, project) {
-  const head = (b.kicker ? `<p class="cs-kicker">${esc(stripNum(b.kicker))}</p>` : '') + (b.title ? `<h2 class="cs-h">${esc(b.title)}</h2>` : '');
+function renderBlock(b, project, n) {
+  const head = b.title ? `<h2 class="cs-h">${esc(b.title)}</h2>` : '';
   const intro = b.intro ? `<p class="cs-intro">${esc(b.intro)}</p>` : '';
-  const sec = (inner, style = '') => `<section class="cs-block"${style ? ` style="${style}"` : ''}><div class="wrap">${inner}</div></section>`;
+  const anchor = b.kicker ? ` id="ch-${n}" data-chapter="${esc(stripNum(b.kicker))}"` : '';
+  const sec = (inner, style = '') => `<section class="cs-block"${anchor}${style ? ` style="${style}"` : ''}><div class="wrap">${inner}</div></section>`;
   switch (b.type) {
     case 'text':
-      return `<section class="cs-block"><div class="wrap cs-text"><div>${head}</div><div>${b.body.map((p) => `<p>${esc(p)}</p>`).join('')}</div></div></section>`;
+      return `<section class="cs-block"${anchor}><div class="wrap cs-text"><div>${head}</div><div>${b.body.map((p) => `<p>${esc(p)}</p>`).join('')}</div></div></section>`;
     case 'points':
       return sec(`${head}${intro}<dl class="points">${b.items.map(([k, v]) => `<div class="point"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`);
     case 'video':
@@ -550,6 +571,7 @@ function renderCase(id) {
   if (cs.hero) heroMedia = `<div class="cs-hero__img"><img src="${cs.hero.image}" alt="${esc(cs.hero.alt)}"></div>`;
   else if (p.art === 'upscale') heroMedia = `<div class="cs-hero__img">${upscaleArt()}</div>`;
   else if (p.art === 'board') heroMedia = `<div class="cs-hero__img">${boardArt()}</div>`;
+  const chapters = cs.blocks.map((b, n) => [n, b.kicker && stripNum(b.kicker)]).filter(([, k]) => k);
   const char = id === 'mythbound' ? '<img class="cs-hero__char" src="assets/img/mb-char-eirik.webp" alt="">' : '';
   return `
     <article class="paper">
@@ -576,11 +598,53 @@ function renderCase(id) {
           <dl class="meta">${[['Studio', p.studio], ['Role', p.role], ...Object.entries(p.meta)].map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
         </div>
       </section>
-      ${cs.blocks.map((b) => renderBlock(b, p)).join('')}
+      ${chapters.length > 2 ? `<nav class="chapters" aria-label="Chapters"><ol>${chapters.map(([n, label]) => `<li><a href="#ch-${n}" data-ch="${n}">${esc(label)}</a></li>`).join('')}</ol><span class="chapters__fill" aria-hidden="true"></span></nav>` : ''}
+      ${cs.blocks.map((b, n) => renderBlock(b, p, n)).join('')}
       <nav class="cs-next" aria-label="Next project">
         <a href="#work-${next.id}"><span><small>Next project</small><b>${esc(next.title)}</b></span><span class="go" aria-hidden="true"></span></a>
       </nav>
     </article>`;
+}
+
+/* ---------- Case study chapter strip ---------- */
+
+let chapterCleanup = null;
+function wireChapters(root) {
+  chapterCleanup?.();
+  chapterCleanup = null;
+  const nav = $('.chapters', root);
+  if (!nav) return;
+  const links = $$('a', nav);
+  const secs = links.map((a) => document.getElementById(`ch-${a.dataset.ch}`)).filter(Boolean);
+  const fill = $('.chapters__fill', nav);
+  const update = () => {
+    const y = window.scrollY + window.innerHeight * 0.35;
+    let cur = -1;
+    secs.forEach((s, i) => { if (s.offsetTop <= y) cur = i; });
+    links.forEach((a, i) => { a.classList.toggle('is-on', i === cur); a.classList.toggle('is-done', i < cur); if (i === cur) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    fill.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+    nav.classList.toggle('is-stuck', nav.getBoundingClientRect().top <= parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bar-h')) + 1);
+    const on = links[cur];
+    if (on && nav.scrollWidth > nav.clientWidth) {
+      const ol = $('ol', nav);
+      const target = on.offsetLeft - ol.clientWidth / 2 + on.offsetWidth / 2;
+      if (Math.abs(ol.scrollLeft - target) > 40) ol.scrollTo({ left: target, behavior: 'smooth' });
+    }
+  };
+  let raf = 0;
+  const onScroll = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  links.forEach((a) => a.addEventListener('click', (e) => {
+    e.preventDefault();
+    const t = document.getElementById(`ch-${a.dataset.ch}`);
+    const off = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bar-h')) + nav.offsetHeight + 8;
+    window.scrollTo({ top: t.offsetTop - off + 1, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+    sfx.play('tick');
+  }));
+  update();
+  chapterCleanup = () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); };
 }
 
 /* ---------- Media ---------- */
@@ -732,8 +796,9 @@ function render(r, prev) {
   $('#back-label').textContent = r.name === 'work' ? 'Projects' : 'Menu';
 
   if (r.name !== 'work') SCREENS[r.name].wire?.(main);
-  wireMedia(main);
   window.scrollTo(0, 0);
+  wireMedia(main);
+  wireChapters(main);
 
   // First load leaves focus alone. Returning to the menu puts focus back on the
   // option you came from; anything else focuses the screen heading.
