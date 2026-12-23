@@ -228,6 +228,12 @@ kbd { font-family: var(--body); font-weight: 700; font-size: 0.68rem; line-heigh
 @keyframes swapIn { from { opacity: 0; transform: translateX(24px); } }
 @keyframes charIn { from { opacity: 0; transform: translateX(40px) scale(0.96); } }
 
+/* Mythbound cast: the box keeps the proportions of the original Eirik render
+   (figure 87% of its height, 6% headroom), and each trimmed render fills it. */
+.bound { aspect-ratio: 900 / 1555; }
+.bound img { position: absolute; left: 50%; top: 6.1%; height: 86.8%; width: auto; max-width: none; opacity: 0; transform: translate(-50%, 10px); transition: opacity 500ms var(--ease), transform 600ms var(--ease); }
+.bound img.is-on { opacity: 1; transform: translate(-50%, 0); }
+
 /* Generated previews */
 .mini-cad { position: absolute; inset: 0; display: grid; align-content: center; gap: 8px; padding: 12% 10% 16% 14%; background: var(--ink-2); }
 .mini-cad p { margin: 0 0 6px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--on-ground-2); }
@@ -458,7 +464,10 @@ kbd { font-family: var(--body); font-weight: 700; font-size: 0.68rem; line-heigh
 .patch__head .to { color: var(--accent); }
 .patch__row .k { font-weight: 700; }
 .patch__row .a { color: var(--muted-dark); }
-.patch__row .b { font-weight: 700; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.patch__row .a, .patch__row .b { display: flex; gap: 4px 10px; align-items: baseline; flex-wrap: wrap; }
+.patch__row .b { font-weight: 700; }
+.patch__row small { flex-basis: 100%; font-size: 0.86rem; line-height: 1.35; }
+.patch__row .a small { color: var(--muted-dark); }
 .patch__row .big { font-family: var(--display); font-size: 1.7rem; line-height: 1; }
 .patch__row .b .big { color: var(--accent); }
 .patch__row .delta { font-size: 0.75rem; padding: 2px 7px; background: var(--accent); color: var(--ink); border-radius: 999px; }
@@ -617,6 +626,13 @@ kbd { font-family: var(--body); font-weight: 700; font-size: 0.68rem; line-heigh
   .principles, .tools, .sprints { grid-template-columns: minmax(0, 1fr); }
   .patch__row { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.7fr) minmax(0, 1fr); padding: 12px 14px; font-size: 0.88rem; }
   .patch__row .big { font-size: 1.3rem; }
+  .patch__row small { font-size: 0.78rem; }
+  .patch__head { font-size: 0.66rem; }
+  .meta { grid-template-columns: minmax(0, 1fr); }
+  .cadence__grid { min-width: 980px; grid-template-columns: 96px repeat(14, minmax(0, 1fr)); }
+  .cadence__lane { padding: 0 10px; font-size: 0.8rem; position: sticky; left: 0; z-index: 1; background: var(--ink); }
+  .cadence__corner { position: sticky; left: 0; z-index: 1; background: var(--ink); padding-left: 10px; }
+  .cadence::before { content: 'Swipe to see the whole sprint →'; display: block; padding: 10px 12px 0; font-size: 0.78rem; font-weight: 700; color: var(--on-ground-2); }
   .inv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .contact dl div { grid-template-columns: 80px minmax(0, 1fr); }
   .pill { padding: 0 12px; }

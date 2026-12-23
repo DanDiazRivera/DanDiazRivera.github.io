@@ -302,8 +302,8 @@ export const caseStudies = {
           ['Sponsor abilities', '2', '8'],
           ['Movement abilities', '4', '4'],
           ['Combat abilities', '2', '2'],
-          ['Game modes', '1 · Free For All', '3 · + Team Deathmatch, Relic Rush'],
-          ['Arenas', '3 blocked + set dressed', '3 polished'],
+          ['Game modes', '1 · Free For All', '3 · Added Team Deathmatch and Relic Rush'],
+          ['Arenas', '3 · Blocked out and set dressed', '3 · Polished'],
         ],
         from: 'Vertical slice', to: 'Alpha' },
       { type: 'gallery', layout: 'modes', items: [

@@ -92,6 +92,24 @@ function boardArt() {
   return `<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="320" height="150" style="fill:var(--ink)"/>${out}</svg>`;
 }
 
+/* ---------- Mythbound cast rotation ---------- */
+
+/* Renders are trimmed to the figure and scaled to one height, so every Bound
+   stands in exactly the same box. One shared timer keeps all copies in step. */
+const BOUND = ['eirik', 'alvar', 'skari', 'yrsa'];
+const bound = { i: 0, timer: null };
+function boundChars(cls) {
+  return `<div class="${cls} bound" aria-hidden="true">${BOUND.map((n, k) => `<img src="assets/img/mb-bound-${n}.webp" alt=""${k === bound.i ? ' class="is-on"' : ''}>`).join('')}</div>`;
+}
+function startBound() {
+  if (bound.timer || reducedMotion.matches) return;
+  bound.timer = setInterval(() => {
+    if (document.hidden || !document.querySelector('.bound')) return;
+    bound.i = (bound.i + 1) % BOUND.length;
+    $$('.bound').forEach((b) => $$('img', b).forEach((im, k) => im.classList.toggle('is-on', k === bound.i)));
+  }, 3800);
+}
+
 /* ---------- Main menu ---------- */
 
 const MENU = [
@@ -113,7 +131,7 @@ function stageFor(id) {
         frame: reducedMotion.matches
           ? `<img src="${mb.previewPoster}" alt="">`
           : `<video src="${mb.preview}" poster="${mb.previewPoster}" autoplay muted loop playsinline></video>`,
-        char: '<img class="stage__char" src="assets/img/mb-char-eirik.webp" alt="">',
+        char: boundChars('stage__char'),
         title: mb.title,
         sub: `Featured project · ${mb.role}, ${teamText(mb.meta.Team).toLowerCase()}`,
       };
@@ -234,7 +252,7 @@ function levelArt(p) {
     const media = reducedMotion.matches
       ? `<img src="${p.previewPoster}" alt="">`
       : `<video src="${p.preview}" poster="${p.previewPoster}" autoplay muted loop playsinline aria-hidden="true"></video>`;
-    return `<div class="level-art__frame">${media}</div><img class="level-art__char" src="assets/img/mb-char-eirik.webp" alt=""><img class="level-art__logo" src="${p.logo}" alt="">`;
+    return `<div class="level-art__frame">${media}</div>${boundChars('level-art__char')}<img class="level-art__logo" src="${p.logo}" alt="">`;
   }
   if (p.art === 'upscale') return `<div class="level-art__frame">${upscaleArt()}</div>`;
   if (p.art === 'board') return `<div class="level-art__frame">${boardArt()}</div>`;
@@ -531,11 +549,15 @@ function renderBlock(b, project, n) {
     case 'video':
       return sec(`<div class="video"><video controls preload="none" playsinline poster="${b.poster}" aria-label="${esc(b.caption)}"><source src="${b.src}" type="video/mp4">${b.captions ? `<track kind="captions" src="${b.captions}" srclang="en" label="English">` : ''}</video></div><p class="caption">${esc(b.caption)}</p>`, 'padding-top:40px');
     case 'patch': {
-      const big = (v) => v.replace(/^(\d+)/, '<span class="big">$1</span>');
+      const big = (v, extra = '') => {
+        const m = v.match(/^(\d+)\s*(?:·\s*)?(.*)$/);
+        if (!m) return v;
+        return `<span class="big">${m[1]}</span>${extra}${m[2] ? `<small>${m[2]}</small>` : ''}`;
+      };
       const rows = b.rows.map(([k, a, z]) => {
         const na = parseInt(a, 10); const nz = parseInt(z, 10);
         const delta = !Number.isNaN(na) && !Number.isNaN(nz) && nz > na ? `<span class="delta">×${(nz / na).toFixed(0)}</span>` : '';
-        return `<div class="patch__row" role="row"><span class="k" role="rowheader">${esc(k)}</span><span class="a" role="cell">${big(esc(a))}</span><span class="b" role="cell">${big(esc(z))} ${delta}</span></div>`;
+        return `<div class="patch__row" role="row"><span class="k" role="rowheader">${esc(k)}</span><span class="a" role="cell">${big(esc(a))}</span><span class="b" role="cell">${big(esc(z), delta)}</span></div>`;
       }).join('');
       return sec(`${head}${intro}<div class="patch" role="table" aria-label="${esc(b.from)} compared with ${esc(b.to)}">
         <div class="patch__row patch__head" role="row"><span role="columnheader">Build content</span><span role="columnheader">${esc(b.from)}</span><span class="to" role="columnheader">${esc(b.to)}</span></div>${rows}</div>`);
@@ -572,7 +594,7 @@ function renderCase(id) {
   else if (p.art === 'upscale') heroMedia = `<div class="cs-hero__img">${upscaleArt()}</div>`;
   else if (p.art === 'board') heroMedia = `<div class="cs-hero__img">${boardArt()}</div>`;
   const chapters = cs.blocks.map((b, n) => [n, b.kicker && stripNum(b.kicker)]).filter(([, k]) => k);
-  const char = id === 'mythbound' ? '<img class="cs-hero__char" src="assets/img/mb-char-eirik.webp" alt="">' : '';
+  const char = id === 'mythbound' ? boundChars('cs-hero__char') : '';
   return `
     <article class="paper">
       <header class="cs-hero">
@@ -592,7 +614,6 @@ function renderCase(id) {
             <p class="cs-summary">${esc(p.summary)}</p>
             <div class="btn-row" style="margin-top:22px">
               ${p.link ? `<a class="btn btn--ink" href="${p.link.href}" target="_blank" rel="noopener">${esc(p.link.label)} ${ext}</a>` : ''}
-              <a class="btn btn--ghost" href="${person.resume}" ${RESUME_ATTR}>View resume</a>
             </div>
           </div>
           <dl class="meta">${[['Studio', p.studio], ['Role', p.role], ...Object.entries(p.meta)].map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
@@ -920,4 +941,5 @@ function wireEvents() {
 
 setSoundUI();
 wireEvents();
+startBound();
 route();
